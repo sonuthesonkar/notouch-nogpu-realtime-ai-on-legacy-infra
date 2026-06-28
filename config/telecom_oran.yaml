@@ -1,0 +1,20 @@
+sector: "telecom_oran"
+legacy:
+  sleep_time: 0.001
+ingestion:
+  throughput_gbps: 100
+  packet_size_bytes: 9000  # Jumbo frames
+inference:
+  anomaly_threshold: 3.5   # Z-score metric anomaly
+  base_latency_ns: 450     # Accelerated paths
+digital_twin:
+  state_sync_interval_ms: 1
+training:
+  batch_size: 1024
+  uec_fabric_delay_ns: 120
+countermeasures:
+  anomaly_type: "ric_control_loop_attack"
+  action: "HARD_ISOLATE_COMPROMISED_E2_TERMINATION_PORT"
+metrics:
+  cutoff_us: 50
+  cutoff_label: "Real-Time RIC projection - Cutoff"

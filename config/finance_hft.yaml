@@ -1,0 +1,20 @@
+sector: "finance_hft"
+legacy:
+  sleep_time: 0.0001
+ingestion:
+  throughput_gbps: 400
+  packet_size_bytes: 64    # Small, high-frequency tick messages
+inference:
+  anomaly_threshold: 4.0
+  base_latency_ns: 85      # Ultra-low latency optimization
+digital_twin:
+  state_sync_interval_ms: 0.1
+training:
+  batch_size: 4096
+  uec_fabric_delay_ns: 90
+countermeasures:
+  anomaly_type: "spoofing_liquidity_drain"
+  action: "CANCEL_ALL_PENDING_LIMIT_ORDERS"
+metrics:
+  cutoff_us: 5
+  cutoff_label: "SEC / MiFID II Pre-Trade Risk Ceiling - Cutoff"

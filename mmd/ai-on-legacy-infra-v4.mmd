@@ -1,0 +1,45 @@
+---
+config:
+  layout: fixed
+---
+flowchart TB
+ subgraph ln["Legacy Infrastructure"]
+        ln1["Node 1"]
+        lnl["Network <br> Load Balancing Switch <br> (Mirror Port)"]
+        ln2["Node 2"]
+  end
+ subgraph iii["Inline Ingestion & Inference"]
+        capture["Capture <br> SmartNIC / DPDK"]
+        inference["Inference Engine <br> High Core COTs CPU"]
+        dt["Digital Twin <br> COTs CPU"]
+  end
+ subgraph ctrl["Real-Time Hardened Control Path"]
+        gw["COTs Gateway <br> (MACsec Decryption Engine + Ctrl IF)"]
+  end
+ subgraph so["Scale-Out Fabric"]
+        us["UEC-Ready Switch"]
+  end
+ subgraph ct["Cloud Training Cluster"]
+        ct1["CPU1 <br> High Clock COTs Server"]
+        ct2["CPU2 <br> High Clock COTs Server"]
+        sdma["Shared Memory Pool <br> (CXL Hub)"]
+        ct_nic["UEC NIC"]
+  end
+    ln1 <--> lnl
+    lnl <--> ln2
+    lnl -- Passive Mirror --> capture
+    capture -- CXL Cache Injection --> inference
+    inference <--> dt
+    capture <--> dt
+    gw -- HAL --> ln1 & ln2
+    us <-- Ultra Ethernet (UET) --> ct_nic
+    ct_nic <--> sdma
+    ct1 <-- CXL --> sdma
+    sdma <-- CXL --> ct2
+    capture <-- Ultra Ethernet (UET) --> us
+    inference -- MACsec L2 Packet --> gw
+
+    style ct fill:#eff2fd
+    style iii fill:#e8f5e9
+    style so fill:#fff3e0
+    style ctrl fill:#fff8e1
